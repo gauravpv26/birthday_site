@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+    .card {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #ff4f7b;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      background: #ff4f7b;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Happy Birthday 🌸</h1>
+
+    <p>
+      I didn’t want to send just another normal birthday message.
+      <br><br>
+      So I thought I’d make something instead 😄
+      <br><br>
+      From random conversations… to late night calls…
+      I’m really glad we met.
+    </p>
+
+    <button onclick="showMessage()">
+      Open Secret Message 💌
+    </button>
+
+    <div class="hidden" id="secret">
+      You still owe me more Cubbon Park walks 😏
+    </div>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("secret").style.display = "block";
+    }
+  </script>
+</body>
+</html>
