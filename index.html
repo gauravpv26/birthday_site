@@ -251,6 +251,9 @@ h1 em{
   .mini-moon{width:38px;height:38px;margin-bottom:12px;}
   .story-copy{font-size:12.5px;line-height:1.62;margin-top:12px;}
   .story-copy p + p{margin-top:9px;}
+  .intro-note{padding:24px 20px;font-size:13px;line-height:1.72;}
+  .confession-card{padding:24px 20px;}
+  .dialogue{margin-top:20px;}
   .nav-row{margin-top:16px;}
 }
 
@@ -291,6 +294,186 @@ h1 em{
   color:rgba(255,215,135,0.96);
   font-weight:400;
 }
+.story-copy.typing::after{
+  content:'';
+  display:inline-block;
+  width:1px;
+  height:1em;
+  margin-left:3px;
+  background:rgba(255,215,135,0.85);
+  vertical-align:-0.15em;
+  animation:cursorBlink 0.8s steps(1) infinite;
+}
+@keyframes cursorBlink{
+  50%{opacity:0;}
+}
+.intro-note{
+  width:min(100%, 330px);
+  border:1px solid rgba(255,184,92,0.18);
+  border-radius:8px;
+  background:linear-gradient(180deg, rgba(255,212,150,0.1), rgba(255,130,170,0.055));
+  box-shadow:0 24px 70px rgba(0,0,0,0.35), inset 0 0 40px rgba(255,210,140,0.035);
+  padding:30px 24px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:300;
+  line-height:1.85;
+  color:rgba(255,235,214,0.78);
+  text-align:left;
+}
+.intro-note strong{
+  color:#ffd98f;
+  font-weight:500;
+}
+.intro-note .emoji-line{
+  margin-top:18px;
+  text-align:center;
+  font-size:24px;
+  letter-spacing:5px;
+}
+.quote-emphasis{
+  color:#fff;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+  font-style:italic;
+}
+.warning-card{
+  width:min(100%, 330px);
+  border:1px solid rgba(255,80,80,0.28);
+  border-radius:8px;
+  background:linear-gradient(180deg, rgba(255,80,80,0.1), rgba(255,212,150,0.055));
+  box-shadow:0 24px 70px rgba(0,0,0,0.35), inset 0 0 40px rgba(255,110,110,0.035);
+  padding:30px 24px;
+  text-align:center;
+}
+.warning-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;
+  font-weight:600;
+  line-height:1.1;
+  color:#ff5a5f;
+  text-shadow:0 2px 28px rgba(255,60,70,0.25);
+}
+.warning-copy{
+  margin-top:18px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:300;
+  line-height:1.85;
+  color:rgba(255,235,214,0.78);
+}
+.confession-card{
+  width:min(100%, 330px);
+  min-height:330px;
+  position:relative;
+  border:1px solid rgba(255,184,92,0.18);
+  border-radius:8px;
+  background:linear-gradient(180deg, rgba(255,212,150,0.1), rgba(255,130,170,0.055));
+  box-shadow:0 24px 70px rgba(0,0,0,0.35), inset 0 0 40px rgba(255,210,140,0.035);
+  padding:30px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.confession-date{
+  margin-top:10px;
+  font-family:'Inter',sans-serif;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,205,125,0.68);
+}
+.dialogue{
+  width:100%;
+  margin-top:28px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.dialogue-line{
+  border:1px solid rgba(255,190,110,0.14);
+  border-radius:8px;
+  background:rgba(255,245,230,0.045);
+  padding:15px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  line-height:1.65;
+  color:rgba(255,238,218,0.8);
+}
+.dialogue-line span{
+  display:block;
+  margin-bottom:4px;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  color:rgba(255,205,125,0.72);
+}
+.confession-original,
+.confession-reveal{
+  width:100%;
+  transition:opacity 0.65s ease, transform 0.65s ease;
+}
+.confession-original{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.confession-original.fading{
+  opacity:0;
+  transform:translateY(-10px);
+}
+.confession-reveal{
+  display:none;
+  position:absolute;
+  inset:0;
+  margin:0;
+  padding:30px 24px;
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  font-weight:300;
+  line-height:1.85;
+  color:rgba(255,235,214,0.82);
+  text-align:center;
+  opacity:0;
+  transform:translateY(12px);
+}
+.confession-reveal.show{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:confessionReveal 0.8s ease forwards;
+}
+.confession-reveal-inner{
+  width:100%;
+  max-width:260px;
+  text-align:center;
+}
+.confession-reveal span{
+  display:block;
+  margin:12px auto 0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;
+  font-weight:600;
+  color:#ffd98f;
+  text-align:center;
+}
+@keyframes confessionReveal{
+  to{opacity:1;transform:translateY(0);}
+}
+.wait-copy{
+  margin-top:14px;
+  font-family:'Inter',sans-serif;
+  font-size:12px;
+  font-weight:300;
+  line-height:1.5;
+  color:rgba(255,232,205,0.48);
+  text-align:center;
+}
 
 .reason-grid{
   width:min(100%, 340px);
@@ -300,7 +483,7 @@ h1 em{
   margin-top:24px;
 }
 .reason{
-  min-height:70px;
+  min-height:86px;
   border:1px solid rgba(255,190,110,0.16);
   border-radius:8px;
   background:rgba(255,245,230,0.045);
@@ -308,17 +491,15 @@ h1 em{
   font-family:'Inter',sans-serif;
   color:rgba(255,238,218,0.78);
   line-height:1.55;
-  font-size:13px;
+  font-size:13.8px;
   display:flex;
   align-items:center;
   opacity:0;
   transform:translateY(12px);
 }
-.step.active .reason{
+.step.active .reason.show{
   animation:reasonIn 0.65s ease forwards;
 }
-.step.active .reason:nth-child(2){animation-delay:0.14s;}
-.step.active .reason:nth-child(3){animation-delay:0.28s;}
 @keyframes reasonIn{
   to{opacity:1;transform:translateY(0);}
 }
@@ -351,6 +532,7 @@ h1 em{
 .sealed-note:active{transform:scale(0.97);}
 .sealed-note.open{
   align-items:flex-start;
+  flex-direction:column;
   font-family:'Inter',sans-serif;
   font-size:14px;
   line-height:1.8;
@@ -358,6 +540,26 @@ h1 em{
   text-align:left;
 }
 .sealed-note.open span{color:#ffd98f;}
+.final-note-title{
+  width:100%;
+  margin-bottom:14px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  font-weight:600;
+  line-height:1.1;
+  color:#ffd98f;
+  text-align:center;
+}
+.final-note-body.typing::after{
+  content:'';
+  display:inline-block;
+  width:1px;
+  height:1em;
+  margin-left:3px;
+  background:rgba(255,215,135,0.85);
+  vertical-align:-0.15em;
+  animation:cursorBlink 0.8s steps(1) infinite;
+}
 
 .nav-row{
   width:min(100%, 330px);
@@ -410,8 +612,6 @@ h1 em{
       <div class="moon-crater" style="width:7px;height:7px;top:56px;left:30px;"></div>
     </div>
 
-    <p class="tagline">a little something for you</p>
-
     <h1>Hey,<br><em>Birthday Girl</em></h1>
 
     <div class="divider"></div>
@@ -434,35 +634,21 @@ h1 em{
   </div>
 
   <section class="step" data-step="1" aria-hidden="true">
-    <div class="wish-shell" id="storyCard">
-      <div class="mini-moon"></div>
-      <h2 class="step-title">Our little story</h2>
-      <div class="story-copy">
-        <p>From a random follow request...</p>
-        <p>to daily texting...</p>
-        <p>to somehow talking till 4 in the morning</p>
-        <p>From late night calls...<br>to video calls...<br>to finally meeting you properly 🌸</p>
-        <p>Honestly, I didn't expect any of this when we first started talking.</p>
-        <p>But somewhere between the random conversations, teasing, flowers and pizza...</p>
-        <p class="soft">you quietly became one of my favourite parts of the day 😄</p>
-        <p>And I'm really glad we finally met.</p>
-        <p>I just don't want our story to stop at:<br>“we met once and it was nice.”</p>
-        <p>I think there are still a lot of conversations, laughs, walks and memories left with you 🌙</p>
-      </div>
+    <div class="warning-card">
+      <h2 class="warning-title">Warning!!</h2>
+      <p class="warning-copy">Please plug in your earphones/headphones as there is some handpicked music waiting for you</p>
     </div>
     <div class="nav-row">
       <button class="nav-btn ghost" data-prev>BACK</button>
-      <button class="nav-btn" data-next id="storyNext" disabled>NEXT</button>
+      <button class="nav-btn" data-next>NEXT</button>
     </div>
   </section>
 
   <section class="step" data-step="2" aria-hidden="true">
-    <p class="step-kicker">a few truths</p>
-    <h2 class="step-title">Little things I notice</h2>
-    <div class="reason-grid">
-      <div class="reason">The way your presence can make an ordinary moment feel warmer.</div>
-      <div class="reason">The way you carry softness without making it look weak.</div>
-      <div class="reason">The way even a small conversation with you can stay in my head.</div>
+    <div class="intro-note">
+      <p>Hey <strong>Kritika!</strong> I know you are going through a lot and it is really hard to process. But today is your birthday and I couldn't help myself to make something for you to smile at.</p>
+      <p>Bas aaj ke din thodi der ke liye stress side me rakh ke mere iss musical gift ko dekh aur sun lo.</p>
+      <p class="emoji-line">🌸 🎧 💛</p>
     </div>
     <div class="nav-row">
       <button class="nav-btn ghost" data-prev>BACK</button>
@@ -471,6 +657,82 @@ h1 em{
   </section>
 
   <section class="step" data-step="3" aria-hidden="true">
+    <div class="wish-shell" id="storyCard">
+      <div class="mini-moon"></div>
+      <h2 class="step-title">Our little story</h2>
+      <div class="story-copy">
+        <p>From a random follow request</p>
+        <p>to daily texting</p>
+        <p>to somehow talking till 4 in the morning</p>
+        <p>From late night calls<br>to video calls<br>to finally meeting you properly 🌸</p>
+        <p>Honestly, I didn't expect any of this when we first started talking.</p>
+        <p>But somewhere between the random conversations, teasing, flowers, pizza and ice cream...</p>
+        <p class="soft">you quietly became one of my favourite parts of the day 😄</p>
+        <p>And I'm really glad we finally met.</p>
+        
+        <p>There are some things which I couldn't say properly till now. I know you like guys who can express themselves. Unfortunately, shayad mai ab tak ache se nahi kar paaya. Mujhe ye karne ka mann tha isliye kar raha hu. Neeche Next pe click karo aur see it</p>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn ghost" data-prev>BACK</button>
+      <button class="nav-btn" data-next id="storyNext" disabled>NEXT</button>
+    </div>
+  </section>
+
+  <section class="step" data-step="4" aria-hidden="true">
+    <div class="confession-card">
+      <div class="confession-original" id="confessionOriginal">
+        <!-- <p class="step-kicker">confession</p> -->
+        <h3 class="step-title"><span>#1</span> Thing I couldn't say back then, today I do</h3>
+        
+        <div class="dialogue">
+          <div class="dialogue-line"><span>You (13th May 2026)</span>Kaisi lagi mai aapko?</div>
+          <div class="dialogue-line"><span>Me (Today)</span>Listen to the music in bg.</div>
+        </div>
+      </div>
+      <div class="confession-reveal" id="confessionReveal">
+        <div class="confession-reveal-inner">
+          You asked me to describe you in three words. I didn't back then. Now I do
+          <span>&quot;Koi Tumsa Nahi&quot;</span>
+          
+        </div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn ghost" data-prev>BACK</button>
+      <button class="nav-btn" data-next id="confessionNext" disabled>NEXT</button>
+    </div>
+    <p class="wait-copy">Next button will be enabled in 40 sec.</p>
+  </section>
+
+  <section class="step" data-step="5" aria-hidden="true">
+    <p class="step-kicker">A few more things</p>
+    <div class="reason-grid">
+      <div class="reason">Bura na maano to ek sach batata hu. Jab tum mujhe apne haath se ice cream khila rahi thi tab sach much laga ki ye moment thora aur lamba chalna chahiye tha 🍦💛 🍦💛</div>
+      <div class="reason">Mujhe nahi pata tumne notice kiya h ya nahi par ye night theme jo tum dekh rahi ho ye mera tumhare sth night me star gaze karne ke armaan dikhane ke liye hai 🌙✨</div>
+      <div class="reason">Aur ek sach hai mera jo tumne gaane me sun liya hai 🎧🤍 (TRMCN)</div>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn ghost" data-prev>BACK</button>
+      <button class="nav-btn" data-next id="truthsNext" disabled>NEXT</button>
+    </div>
+  </section>
+
+  <section class="step" data-step="6" aria-hidden="true">
+    <div class="intro-note">
+      <p><strong>Kritika!</strong> Muskuralo thora aaj. Saal me ek hi baar aata hai ye din.</p>
+      <p>Aur kisi samajhdar aadmi ne kaha hai &quot;Haso jiyo muskurao, kya pata <span class="quote-emphasis">Kal ho na ho</span>&quot;.</p>
+      <p>Hehe thora bollywood ka keeda h andar toh don't mind me.</p>
+      <p>Also kaan me jo music baj ra hai tumhare liye hi hai sun ke aage badhna.</p>
+      <p class="emoji-line">😄 🎬 🎧 🌙</p>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn ghost" data-prev>BACK</button>
+      <button class="nav-btn" data-next>NEXT</button>
+    </div>
+  </section>
+
+  <section class="step" data-step="7" aria-hidden="true">
     <p class="step-kicker">one last thing</p>
     <h2 class="step-title">For you</h2>
     <div class="note-wrap">
@@ -486,12 +748,32 @@ h1 em{
   </section>
 </div>
 
+<audio id="introMusic" src="Mast Magan (Flute Version).mp3" preload="auto" loop></audio>
+<audio id="storyMusic" src="Ek Ajnabee Haseena Se - Slowed To Perfection & Reverb  Kishore Kumar  Ajnabee.mp3" preload="auto" loop></audio>
+<audio id="confessionMusic" src="Koi Tumsa Nahin Krrish trimmed 320 Kbps.mp3" preload="auto" loop></audio>
+<audio id="truthsMusic" src="Tera Rastaa Chhodoon Na Chennai Express 320 Kbps.mp3" preload="auto" loop></audio>
+<audio id="smileMusic" src="Chak De Hum Tum trimmed 320 Kbps.mp3" preload="auto" loop></audio>
+<audio id="birthdayMusic" src="Baar Baar Din Ye Aaye trimmed.mp3" preload="auto" loop></audio>
+
 <script>
 const scene = document.getElementById('scene');
 const landingContent = document.querySelector('.content');
 const steps = Array.from(document.querySelectorAll('.step'));
 const storyCard = document.getElementById('storyCard');
 const storyNext = document.getElementById('storyNext');
+const storyCopy = document.querySelector('.story-copy');
+const storyParagraphs = Array.from(document.querySelectorAll('.story-copy p'));
+const truths = Array.from(document.querySelectorAll('.reason'));
+const truthsNext = document.getElementById('truthsNext');
+const confessionOriginal = document.getElementById('confessionOriginal');
+const confessionReveal = document.getElementById('confessionReveal');
+const confessionNext = document.getElementById('confessionNext');
+const introMusic = document.getElementById('introMusic');
+const storyMusic = document.getElementById('storyMusic');
+const confessionMusic = document.getElementById('confessionMusic');
+const truthsMusic = document.getElementById('truthsMusic');
+const smileMusic = document.getElementById('smileMusic');
+const birthdayMusic = document.getElementById('birthdayMusic');
 const bg = document.getElementById('bg');
 const bx = bg.getContext('2d');
 const burst = document.getElementById('burst-canvas');
@@ -633,12 +915,168 @@ function draw(t){
 requestAnimationFrame(draw);
 
 let currentStep = 0;
+let storyTypingTimer;
+let storyTypingDone = false;
+let confessionRevealTimer;
+let confessionUnlockTimer;
+let finalTypingTimer;
+let truthsTimers = [];
+introMusic.volume = 0.42;
+storyMusic.volume = 0.42;
+confessionMusic.volume = 0.42;
+truthsMusic.volume = 0.42;
+smileMusic.volume = 0.42;
+birthdayMusic.volume = 0.48;
 
 function celebrateCenter(){
   const W = burst.width;
   const H = burst.height;
   spawnBurst(W * 0.5, H * 0.42);
   for(let i = 0; i < 4; i++) spawnFaller();
+}
+
+function playTrack(track){
+  const playAttempt = track.play();
+  if(playAttempt) playAttempt.catch(() => {});
+}
+
+function pauseTrack(track){
+  track.pause();
+}
+
+function updateMusic(){
+  if(currentStep === 2) playTrack(introMusic);
+  else pauseTrack(introMusic);
+
+  if(currentStep === 3) playTrack(storyMusic);
+  else pauseTrack(storyMusic);
+
+  if(currentStep === 4) playTrack(confessionMusic);
+  else pauseTrack(confessionMusic);
+
+  if(currentStep === 5) playTrack(truthsMusic);
+  else pauseTrack(truthsMusic);
+
+  if(currentStep === 6) playTrack(smileMusic);
+  else pauseTrack(smileMusic);
+
+  if(currentStep !== 7) pauseTrack(birthdayMusic);
+}
+
+function resetConfession(){
+  window.clearTimeout(confessionRevealTimer);
+  window.clearTimeout(confessionUnlockTimer);
+  confessionNext.disabled = true;
+  confessionOriginal.hidden = false;
+  confessionOriginal.classList.remove('fading');
+  confessionReveal.classList.remove('show');
+}
+
+function startConfessionSequence(){
+  resetConfession();
+  confessionRevealTimer = window.setTimeout(() => {
+    confessionOriginal.classList.add('fading');
+    window.setTimeout(() => {
+      confessionOriginal.hidden = true;
+      confessionReveal.classList.add('show');
+    }, 650);
+  }, 30000);
+  confessionUnlockTimer = window.setTimeout(() => {
+    confessionNext.disabled = false;
+  }, 40000);
+}
+
+const originalStory = storyParagraphs.map(p => p.innerHTML);
+
+function tokenizeStoryLine(html){
+  return html.replace(/<br\s*\/?>/gi, ' <br> ').trim().split(/\s+/).filter(Boolean);
+}
+
+function appendStoryToken(paragraph, token){
+  if(token === '<br>'){
+    paragraph.appendChild(document.createElement('br'));
+    return;
+  }
+  if(paragraph.lastChild && paragraph.lastChild.nodeType === Node.TEXT_NODE){
+    paragraph.lastChild.textContent += (paragraph.textContent ? ' ' : '') + token;
+  } else {
+    paragraph.appendChild(document.createTextNode((paragraph.textContent ? ' ' : '') + token));
+  }
+}
+
+function resetStoryTyping(){
+  window.clearTimeout(storyTypingTimer);
+  storyTypingDone = false;
+  storyNext.disabled = true;
+  storyCopy.classList.remove('typing');
+  storyParagraphs.forEach(p => { p.innerHTML = ''; });
+  storyCard.scrollTop = 0;
+}
+
+function startStoryTyping(){
+  resetStoryTyping();
+  storyCopy.classList.add('typing');
+  const script = storyParagraphs.flatMap((paragraph, index) => {
+    return tokenizeStoryLine(originalStory[index]).map(token => ({paragraph, token})).concat({pause: true});
+  });
+  let index = 0;
+
+  function typeNext(){
+    const item = script[index++];
+    if(!item){
+      storyTypingDone = true;
+      storyCopy.classList.remove('typing');
+      checkStoryScroll();
+      return;
+    }
+    if(!item.pause) appendStoryToken(item.paragraph, item.token);
+    checkStoryScroll();
+    storyTypingTimer = window.setTimeout(typeNext, item.pause ? 260 : 95);
+  }
+
+  typeNext();
+}
+
+function typeFinalNote(container, html){
+  window.clearTimeout(finalTypingTimer);
+  container.innerHTML = '';
+  container.classList.add('typing');
+  const tokens = tokenizeStoryLine(html);
+  let index = 0;
+
+  function typeNext(){
+    const token = tokens[index++];
+    if(!token){
+      container.classList.remove('typing');
+      return;
+    }
+    appendStoryToken(container, token);
+    finalTypingTimer = window.setTimeout(typeNext, token === '<br>' ? 220 : 85);
+  }
+
+  typeNext();
+}
+
+function resetTruths(){
+  truthsTimers.forEach(timer => window.clearTimeout(timer));
+  truthsTimers = [];
+  truthsNext.disabled = true;
+  truths.forEach(reason => {
+    reason.classList.remove('show');
+    reason.style.animation = 'none';
+    reason.offsetHeight;
+    reason.style.animation = '';
+  });
+}
+
+function startTruthsSequence(){
+  resetTruths();
+  truthsTimers.push(window.setTimeout(() => truths[0].classList.add('show'), 0));
+  truthsTimers.push(window.setTimeout(() => truths[1].classList.add('show'), 5000));
+  truthsTimers.push(window.setTimeout(() => truths[2].classList.add('show'), 10000));
+  truthsTimers.push(window.setTimeout(() => {
+    truthsNext.disabled = false;
+  }, 12000));
 }
 
 function setStep(nextStep){
@@ -650,12 +1088,18 @@ function setStep(nextStep){
     step.setAttribute('aria-hidden', String(!isActive));
   });
   if(currentStep > 0) celebrateCenter();
-  if(currentStep === 1) checkStoryScroll();
+  if(currentStep === 3) startStoryTyping();
+  else resetStoryTyping();
+  if(currentStep === 4) startConfessionSequence();
+  else resetConfession();
+  if(currentStep === 5) startTruthsSequence();
+  else resetTruths();
+  updateMusic();
 }
 
 function checkStoryScroll(){
   const scrollLeft = storyCard.scrollHeight - storyCard.clientHeight - storyCard.scrollTop;
-  storyNext.disabled = scrollLeft > 8;
+  storyNext.disabled = !storyTypingDone || scrollLeft > 8;
 }
 
 storyCard.addEventListener('scroll', checkStoryScroll);
@@ -686,15 +1130,19 @@ document.querySelectorAll('[data-prev]').forEach(button => {
 });
 
 document.getElementById('againBtn').addEventListener('click', () => {
+  window.clearTimeout(finalTypingTimer);
   document.getElementById('noteBtn').classList.remove('open');
   document.getElementById('noteBtn').innerHTML = 'tap to open';
+  pauseTrack(birthdayMusic);
   setStep(0);
 });
 
 document.getElementById('noteBtn').addEventListener('click', function(){
   if(this.classList.contains('open')) return;
   this.classList.add('open');
-  this.innerHTML = "I do not know if I say this perfectly, but I wanted you to have something made only for you.<br><br>You are easy to admire, and today I hope you feel as special as you make some moments feel for me.<br><br><span>Happy birthday.</span>";
+  this.innerHTML = "<div class=\"final-note-title\">Happy birthday</div><div class=\"final-note-body\"></div>";
+  typeFinalNote(this.querySelector('.final-note-body'), "I do not know if I say this perfectly, but I wanted you to have something made only for you.<br><br>Mujhe nii pata tumhe ye gift kaisa laga. Mai door hu tumse aur mujhe isse acha kuch sujha nii tumhe dene ko.<br><br>Bhut dil se banaya h tumhare liye aur ye og birthday song toh miss kar hi nii skta tha tumahre liye mai.<br>May you achieve all your goals, stay blessed and be Happy. <br>");
+  playTrack(birthdayMusic);
   const r = this.getBoundingClientRect();
   const sr = scene.getBoundingClientRect();
   spawnBurst(r.left + r.width / 2 - sr.left, r.top + r.height / 2 - sr.top);
