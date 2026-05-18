@@ -470,6 +470,21 @@ h1 em{
   color:rgba(255,232,205,0.48);
   text-align:center;
 }
+.notice-copy{
+  margin-top:16px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.7;
+  color:#ffe3aa;
+  text-align:center;
+  max-width:340px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.notice-copy.hidden{
+  display:none;
+}
 
 .reason-grid{
   width:min(100%, 340px);
@@ -701,6 +716,7 @@ h1 em{
       <button class="nav-btn ghost" data-prev>BACK</button>
       <button class="nav-btn" data-next id="truthsNext" disabled>NEXT</button>
     </div>
+    <p class="notice-copy hidden" id="truthsNotice">Meenamma, you can click on the next button now. Vese gaana bhi sun skti ho kuch der aage jaane se pehle</p>
   </section>
 
   <section class="step" data-step="6" aria-hidden="true">
@@ -750,6 +766,7 @@ const storyCopy = document.querySelector('.story-copy');
 const storyParagraphs = Array.from(document.querySelectorAll('.story-copy p'));
 const truths = Array.from(document.querySelectorAll('.reason'));
 const truthsNext = document.getElementById('truthsNext');
+const truthsNotice = document.getElementById('truthsNotice');
 const confessionOriginal = document.getElementById('confessionOriginal');
 const confessionReveal = document.getElementById('confessionReveal');
 const confessionNext = document.getElementById('confessionNext');
@@ -1118,6 +1135,7 @@ function startTruthsSequence(){
   truthsTimers.push(window.setTimeout(() => truths[2].classList.add('show'), 10000));
   truthsTimers.push(window.setTimeout(() => {
     truthsNext.disabled = false;
+    truthsNotice?.classList.remove('hidden');
   }, 12000));
 }
 
