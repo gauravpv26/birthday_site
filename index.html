@@ -294,18 +294,14 @@ h1 em{
   color:rgba(255,215,135,0.96);
   font-weight:400;
 }
-.story-copy.typing::after{
-  content:'';
-  display:inline-block;
-  width:1px;
-  height:1em;
-  margin-left:3px;
-  background:rgba(255,215,135,0.85);
-  vertical-align:-0.15em;
-  animation:cursorBlink 0.8s steps(1) infinite;
+.text-reveal-chunk{
+  display:inline;
+  opacity:0;
+  transition:opacity 0.9s ease;
+  will-change:opacity;
 }
-@keyframes cursorBlink{
-  50%{opacity:0;}
+.text-reveal-chunk.show{
+  opacity:1;
 }
 .intro-note{
   width:min(100%, 330px);
@@ -550,17 +546,6 @@ h1 em{
   color:#ffd98f;
   text-align:center;
 }
-.final-note-body.typing::after{
-  content:'';
-  display:inline-block;
-  width:1px;
-  height:1em;
-  margin-left:3px;
-  background:rgba(255,215,135,0.85);
-  vertical-align:-0.15em;
-  animation:cursorBlink 0.8s steps(1) infinite;
-}
-
 .nav-row{
   width:min(100%, 330px);
   display:flex;
@@ -915,11 +900,12 @@ function draw(t){
 requestAnimationFrame(draw);
 
 let currentStep = 0;
-let storyTypingTimer;
-let storyTypingDone = false;
+let storyRevealTimer;
+let storyRevealDone = false;
 let confessionRevealTimer;
 let confessionUnlockTimer;
-let finalTypingTimer;
+let confessionMusicDelayTimer;
+let finalRevealTimer;
 let truthsTimers = [];
 introMusic.volume = 0.42;
 storyMusic.volume = 0.42;
@@ -951,8 +937,12 @@ function updateMusic(){
   if(currentStep === 3) playTrack(storyMusic);
   else pauseTrack(storyMusic);
 
-  if(currentStep === 4) playTrack(confessionMusic);
-  else pauseTrack(confessionMusic);
+  window.clearTimeout(confessionMusicDelayTimer);
+  if(currentStep === 4) {
+    confessionMusicDelayTimer = window.setTimeout(() => playTrack(confessionMusic), 2000);
+  } else {
+    pauseTrack(confessionMusic);
+  }
 
   if(currentStep === 5) playTrack(truthsMusic);
   else pauseTrack(truthsMusic);
@@ -988,73 +978,125 @@ function startConfessionSequence(){
 
 const originalStory = storyParagraphs.map(p => p.innerHTML);
 
-function tokenizeStoryLine(html){
-  return html.replace(/<br\s*\/?>/gi, ' <br> ').trim().split(/\s+/).filter(Boolean);
+function getRevealUnits(html){
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const units = [];
+
+  function addText(text){
+    const words = text.match(/\S+/g) || [];
+    let chunk = [];
+
+    function flush(){
+      if(!chunk.length) return;
+      const lastWord = chunk[chunk.length - 1];
+      units.push({
+        text: chunk.join(' '),
+        words: chunk.length,
+        sentenceEnd: /[.!?]$/.test(lastWord)
+      });
+      chunk = [];
+    }
+
+    words.forEach(word => {
+      chunk.push(word);
+      flush();
+    });
+    flush();
+  }
+
+  function walk(node){
+    if(node.nodeType === Node.TEXT_NODE){
+      addText(node.textContent);
+      return;
+    }
+
+    if(node.nodeName === 'BR'){
+      units.push({break: true});
+      return;
+    }
+
+    Array.from(node.childNodes).forEach(walk);
+  }
+
+  Array.from(template.content.childNodes).forEach(walk);
+  return units;
 }
 
-function appendStoryToken(paragraph, token){
-  if(token === '<br>'){
-    paragraph.appendChild(document.createElement('br'));
-    return;
-  }
-  if(paragraph.lastChild && paragraph.lastChild.nodeType === Node.TEXT_NODE){
-    paragraph.lastChild.textContent += (paragraph.textContent ? ' ' : '') + token;
-  } else {
-    paragraph.appendChild(document.createTextNode((paragraph.textContent ? ' ' : '') + token));
-  }
+function renderRevealUnits(container, units){
+  const revealItems = [];
+  container.innerHTML = '';
+
+  units.forEach(unit => {
+    if(unit.break){
+      container.appendChild(document.createElement('br'));
+      revealItems.push({unit});
+      return;
+    }
+
+    const previous = container.lastChild;
+    const needsSpace = previous && previous.nodeName !== 'BR';
+    if(needsSpace) container.appendChild(document.createTextNode(' '));
+
+    const chunk = document.createElement('span');
+    chunk.className = 'text-reveal-chunk';
+    chunk.textContent = unit.text;
+    container.appendChild(chunk);
+    revealItems.push({unit, element: chunk});
+  });
+
+  return revealItems;
 }
 
-function resetStoryTyping(){
-  window.clearTimeout(storyTypingTimer);
-  storyTypingDone = false;
+function getRevealDelay(unit){
+  if(unit.break) return 680;
+  const sentencePause = unit.sentenceEnd ? 520 : 0;
+  return 360 + sentencePause;
+}
+
+function resetStoryReveal(){
+  window.clearTimeout(storyRevealTimer);
+  storyRevealDone = false;
   storyNext.disabled = true;
-  storyCopy.classList.remove('typing');
   storyParagraphs.forEach(p => { p.innerHTML = ''; });
   storyCard.scrollTop = 0;
 }
 
-function startStoryTyping(){
-  resetStoryTyping();
-  storyCopy.classList.add('typing');
+function startStoryReveal(){
+  resetStoryReveal();
   const script = storyParagraphs.flatMap((paragraph, index) => {
-    return tokenizeStoryLine(originalStory[index]).map(token => ({paragraph, token})).concat({pause: true});
+    return renderRevealUnits(paragraph, getRevealUnits(originalStory[index])).concat({pause: true});
   });
   let index = 0;
+  checkStoryScroll();
 
-  function typeNext(){
+  function revealNext(){
     const item = script[index++];
     if(!item){
-      storyTypingDone = true;
-      storyCopy.classList.remove('typing');
+      storyRevealDone = true;
       checkStoryScroll();
       return;
     }
-    if(!item.pause) appendStoryToken(item.paragraph, item.token);
-    checkStoryScroll();
-    storyTypingTimer = window.setTimeout(typeNext, item.pause ? 260 : 95);
+    if(item.element) item.element.classList.add('show');
+    storyRevealTimer = window.setTimeout(revealNext, item.pause ? 720 : getRevealDelay(item.unit));
   }
 
-  typeNext();
+  storyRevealTimer = window.setTimeout(revealNext, 220);
 }
 
-function typeFinalNote(container, html){
-  window.clearTimeout(finalTypingTimer);
-  container.innerHTML = '';
-  container.classList.add('typing');
-  const tokens = tokenizeStoryLine(html);
+function revealFinalNote(container, html){
+  window.clearTimeout(finalRevealTimer);
+  const units = renderRevealUnits(container, getRevealUnits(html));
   let index = 0;
 
-  function typeNext(){
-    const token = tokens[index++];
-    if(!token){
-      container.classList.remove('typing');
-      return;
-    }
-    appendStoryToken(container, token);
-    finalTypingTimer = window.setTimeout(typeNext, token === '<br>' ? 220 : 85);
+  function revealNext(){
+    const item = units[index++];
+    if(!item) return;
+    if(item.element) item.element.classList.add('show');
+    finalRevealTimer = window.setTimeout(revealNext, getRevealDelay(item.unit));
   }
 
-  typeNext();
+  finalRevealTimer = window.setTimeout(revealNext, 220);
 }
 
 function resetTruths(){
@@ -1088,8 +1130,8 @@ function setStep(nextStep){
     step.setAttribute('aria-hidden', String(!isActive));
   });
   if(currentStep > 0) celebrateCenter();
-  if(currentStep === 3) startStoryTyping();
-  else resetStoryTyping();
+  if(currentStep === 3) startStoryReveal();
+  else resetStoryReveal();
   if(currentStep === 4) startConfessionSequence();
   else resetConfession();
   if(currentStep === 5) startTruthsSequence();
@@ -1099,7 +1141,7 @@ function setStep(nextStep){
 
 function checkStoryScroll(){
   const scrollLeft = storyCard.scrollHeight - storyCard.clientHeight - storyCard.scrollTop;
-  storyNext.disabled = !storyTypingDone || scrollLeft > 8;
+  storyNext.disabled = !storyRevealDone || scrollLeft > 8;
 }
 
 storyCard.addEventListener('scroll', checkStoryScroll);
@@ -1130,7 +1172,7 @@ document.querySelectorAll('[data-prev]').forEach(button => {
 });
 
 document.getElementById('againBtn').addEventListener('click', () => {
-  window.clearTimeout(finalTypingTimer);
+  window.clearTimeout(finalRevealTimer);
   document.getElementById('noteBtn').classList.remove('open');
   document.getElementById('noteBtn').innerHTML = 'tap to open';
   pauseTrack(birthdayMusic);
@@ -1141,7 +1183,7 @@ document.getElementById('noteBtn').addEventListener('click', function(){
   if(this.classList.contains('open')) return;
   this.classList.add('open');
   this.innerHTML = "<div class=\"final-note-title\">Happy birthday</div><div class=\"final-note-body\"></div>";
-  typeFinalNote(this.querySelector('.final-note-body'), "I do not know if I say this perfectly, but I wanted you to have something made only for you.<br><br>Mujhe nii pata tumhe ye gift kaisa laga. Mai door hu tumse aur mujhe isse acha kuch sujha nii tumhe dene ko.<br><br>Bhut dil se banaya h tumhare liye aur ye og birthday song toh miss kar hi nii skta tha tumahre liye mai.<br>May you achieve all your goals, stay blessed. Happy 22 , naah Happy 16 to you always <br>");
+  revealFinalNote(this.querySelector('.final-note-body'), "I do not know if I say this perfectly, but I wanted you to have something made only for you.<br><br>Mujhe nii pata tumhe ye gift kaisa laga. Mai door hu tumse aur mujhe isse acha kuch sujha nii tumhe dene ko.<br><br>Bhut dil se banaya h tumhare liye aur ye og birthday song toh miss kar hi nii skta tha tumahre liye mai.<br>May you achieve all your goals, stay blessed. Happy 22 , naah Happy 16 to you always <br>");
   playTrack(birthdayMusic);
   const r = this.getBoundingClientRect();
   const sr = scene.getBoundingClientRect();
