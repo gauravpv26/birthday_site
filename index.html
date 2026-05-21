@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>For Her 🌸</title>
+<title>For Kanchi 🌸</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -485,6 +485,72 @@ h1 em{
 .notice-copy.hidden{
   display:none;
 }
+.aap-grid{
+  width:min(100%,340px);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:28px;
+}
+
+.aap-card{
+  width:100%;
+  border:1px solid rgba(255,190,110,0.16);
+  border-radius:10px;
+  background:rgba(255,245,230,0.045);
+  padding:18px;
+  text-align:left;
+  cursor:pointer;
+  transition:0.35s ease;
+  color:rgba(255,238,218,0.85);
+  font-family:'Inter',sans-serif;
+}
+
+.aap-card:active{
+  transform:scale(0.98);
+}
+
+.aap-card.revealed{
+  border-color:rgba(255,210,120,0.45);
+  background:rgba(255,210,120,0.08);
+  box-shadow:0 0 30px rgba(255,180,80,0.08);
+}
+
+.aap-title{
+  font-size:15px;
+  line-height:1.7;
+  font-weight:300;
+}
+
+.aap-title span{
+  color:#ffd98f;
+  font-size:20px;
+  font-family:'Cormorant Garamond',serif;
+  font-weight:600;
+}
+
+.aap-tap{
+  margin-top:14px;
+  color:rgba(255,215,140,0.72);
+  font-size:13px;
+}
+
+.aap-hidden{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  margin-top:0;
+  transition:0.45s ease;
+  color:#ffe7b5;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.aap-card.revealed .aap-hidden{
+  max-height:120px;
+  opacity:1;
+  margin-top:16px;
+}
 
 .reason-grid{
   width:min(100%, 340px);
@@ -666,11 +732,11 @@ h1 em{
         <p>to somehow talking till 4 in the morning</p>
         <p>From late night calls<br>to video calls<br>to finally meeting you properly 🌸</p>
         <p>Honestly, I didn't expect any of this when we first started talking.</p>
-        <p>But somewhere between the random conversations, teasing, flowers, pizza and ice cream...</p>
+        <p>But somewhere between the random conversations, teasing, flowers, pizza (jo mujhe pata h tumhe psnd nii aaya. next time pakka better khilaaunga) and ice cream...</p>
         <p class="soft">you quietly became one of my favourite parts of the day 😄</p>
         <p>And I'm really glad we finally met.</p>
         
-        <p>There are some things which I couldn't say properly till now. I know you like guys who can express themselves. Unfortunately, shayad mai ab tak ache se nahi kar paaya. Mujhe ye karne ka mann tha isliye kar raha hu. Neeche Next pe click karo aur see it</p>
+        <p>There are some things which I couldn't say properly till now. Aaj kehne ki koshish ki hai. Neeche Next pe click karo aur see it</p>
       </div>
     </div>
     <div class="nav-row">
@@ -704,11 +770,46 @@ h1 em{
     </div>
     <p class="wait-copy">Next button will be enabled in 40 sec.</p>
   </section>
-
   <section class="step" data-step="5" aria-hidden="true">
+    <h3 class="step-title">#2 Aap tum aur tu</h3>
+    <div class="reason-grid" style="margin-top:28px;">
+
+    <button class="aap-card" data-aap="1">
+      Do you know how your <span>"Aap"</span> sounds like?
+      <div class ="aap-tap">Tap to know ✨</div>
+      <div class="aap-hidden">
+        Evergreen Retro 🎙️
+      </div>
+      
+      
+    </button>
+    <button class="aap-card" data-aap="2">
+      Do you know how your <span>"tum"</span> sounds like?
+      <div class ="aap-tap">Tap to know 🌙</div>
+      <div class="aap-hidden">
+        Melodious 90s 📻
+      </div>
+    </button>
+    <button class="aap-card" data-aap="3">
+      Do you know how your <span>"tu"</span> will sound like ?
+      <div class ="aap-tap">Tap to know 💛</div>
+      <div class="aap-hidden">
+        Fresh Today 🎧
+      </div>
+    </button>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-btn ghost" data-prev>BACK</button>
+    <button class="nav-btn" data-next id="aapNext" disabled>NEXT</button>
+  </div>
+
+</section>
+    
+  <section class="step" data-step="6" aria-hidden="true">
     <p class="step-kicker">A few more things</p>
     <div class="reason-grid">
-      <div class="reason">Bura na maano to ek sach batata hu. Jab tum mujhe apne haath se ice cream khila rahi thi tab sach much laga ki ye moment thora aur lamba chalna chahiye tha 🍦💛 🍦💛</div>
+      <div class="reason">Ek sach batata hu. Jab tum mujhe apne haath se ice cream khila rahi thi tab sach much laga ki ye moment thora aur lamba chalna chahiye tha 🍦💛 🍦💛</div>
       <div class="reason">Mujhe nahi pata tumne notice kiya h ya nahi par ye night theme jo tum dekh rahi ho ye mera tumhare sth night me star gaze karne ke armaan dikhane ke liye hai 🌙✨</div>
       <div class="reason">Aur ek sach hai mera jo tumne gaane me sun liya hai 🎧🤍 (TRMCN)</div>
     </div>
@@ -719,12 +820,12 @@ h1 em{
     <p class="notice-copy hidden" id="truthsNotice">Meenamma, you can click on the next button now. Vese gaana bhi sun skti ho kuch der aage jaane se pehle</p>
   </section>
 
-  <section class="step" data-step="6" aria-hidden="true">
+  <section class="step" data-step="7" aria-hidden="true">
     <div class="intro-note">
       <p><strong>Kritika!</strong> Muskuralo thora aaj. Saal me ek hi baar aata hai ye din.</p>
-      <p>Aur kisi samajhdar aadmi ne kaha hai &quot;Haso jiyo muskurao, kya pata <span class="quote-emphasis">Kal ho na ho</span>&quot;.</p>
+      <p>Aur kisi samajhdar aadmi ne kaha hai &quot;jiyo, khush raho, muskurao, kya pata <span class="quote-emphasis">Kal ho na ho</span>&quot;.</p>
       <p>Hehe thora bollywood ka keeda h andar toh don't mind me.</p>
-      <p>Also kaan me jo music baj ra hai tumhare liye hi hai sun ke aage badhna.</p>
+      <p>Also kaan me jo music baj ra hai tumhare liye hi hai, sun ke aage badhna.</p>
       <p class="emoji-line">😄 🎬 🎧 🌙</p>
     </div>
     <div class="nav-row">
@@ -733,7 +834,7 @@ h1 em{
     </div>
   </section>
 
-  <section class="step" data-step="7" aria-hidden="true">
+  <section class="step" data-step="8" aria-hidden="true">
     <p class="step-kicker">one last thing</p>
     <h2 class="step-title">For you</h2>
     <div class="note-wrap">
@@ -750,12 +851,14 @@ h1 em{
 </div>
 
 <audio id="introMusic" src="Mast Magan (Flute Version).mp3" preload="auto" loop></audio>
-<audio id="storyMusic" src="Ek Ajnabee Haseena Se - Slowed To Perfection & Reverb  Kishore Kumar  Ajnabee.mp3" preload="auto" loop></audio>
-<audio id="confessionMusic" src="Koi Tumsa Nahin Krrish trimmed 320 Kbps.mp3" preload="auto" loop></audio>
-<audio id="truthsMusic" src="Tera Rastaa Chhodoon Na Chennai Express 320 Kbps.mp3" preload="auto" loop></audio>
+<audio id="storyMusic" src="Ek Ajnabee Haseena Se - Slowed To Perfection & Reverb  Kishore Kumar  Ajnabee.mp3" preload="auto" loop ></audio>
+<audio id="confessionMusic" src="Koi Tumsa Nahin Krrish trimmed 320 Kbps.mp3" preload="auto" ></audio>
+<audio id="truthsMusic" src="Tera Rastaa Chhodoon Na Chennai Express 320 Kbps.mp3" preload="auto"></audio>
 <audio id="smileMusic" src="Chak De Hum Tum trimmed 320 Kbps.mp3" preload="auto" loop></audio>
 <audio id="birthdayMusic" src="Baar Baar Din Ye Aaye trimmed.mp3" preload="auto" loop></audio>
-
+<audio id="aapMusic1" src="Aap Ki Ankhon Mein Kuch Ghar 320 Kbps.mp3"></audio>
+<audio id="aapMusic2" src="Aur Kya Phir Bhi Dil Hai Hindustani 320 Kbps.mp3"></audio>
+<audio id="aapMusic3" src="Saiyaara Reprise Female Saiyaara 320 Kbps.mp3"></audio>
 <script>
 const scene = document.getElementById('scene');
 const landingContent = document.querySelector('.content');
@@ -767,6 +870,7 @@ const storyParagraphs = Array.from(document.querySelectorAll('.story-copy p'));
 const truths = Array.from(document.querySelectorAll('.reason'));
 const truthsNext = document.getElementById('truthsNext');
 const truthsNotice = document.getElementById('truthsNotice');
+const againBtn = document.getElementById('againBtn');
 const confessionOriginal = document.getElementById('confessionOriginal');
 const confessionReveal = document.getElementById('confessionReveal');
 const confessionNext = document.getElementById('confessionNext');
@@ -961,13 +1065,13 @@ function updateMusic(){
     pauseTrack(confessionMusic);
   }
 
-  if(currentStep === 5) playTrack(truthsMusic);
+  if(currentStep === 6) playTrack(truthsMusic);
   else pauseTrack(truthsMusic);
 
-  if(currentStep === 6) playTrack(smileMusic);
+  if(currentStep === 7) playTrack(smileMusic);
   else pauseTrack(smileMusic);
 
-  if(currentStep !== 7) pauseTrack(birthdayMusic);
+  if(currentStep !== 8) pauseTrack(birthdayMusic);
 }
 
 function resetConfession(){
@@ -1108,7 +1212,10 @@ function revealFinalNote(container, html){
 
   function revealNext(){
     const item = units[index++];
-    if(!item) return;
+    if(!item){
+      againBtn.disabled = false;
+      return;
+    }
     if(item.element) item.element.classList.add('show');
     finalRevealTimer = window.setTimeout(revealNext, getRevealDelay(item.unit));
   }
@@ -1140,6 +1247,7 @@ function startTruthsSequence(){
 }
 
 function setStep(nextStep){
+  stopAapMusic();
   currentStep = nextStep;
   landingContent.classList.toggle('fade-away', currentStep > 0);
   steps.forEach(step => {
@@ -1152,7 +1260,7 @@ function setStep(nextStep){
   else resetStoryReveal();
   if(currentStep === 4) startConfessionSequence();
   else resetConfession();
-  if(currentStep === 5) startTruthsSequence();
+  if(currentStep === 6) startTruthsSequence();
   else resetTruths();
   updateMusic();
 }
@@ -1189,7 +1297,7 @@ document.querySelectorAll('[data-prev]').forEach(button => {
   });
 });
 
-document.getElementById('againBtn').addEventListener('click', () => {
+againBtn.addEventListener('click', () => {
   window.clearTimeout(finalRevealTimer);
   document.getElementById('noteBtn').classList.remove('open');
   document.getElementById('noteBtn').innerHTML = 'tap to open';
@@ -1199,14 +1307,65 @@ document.getElementById('againBtn').addEventListener('click', () => {
 
 document.getElementById('noteBtn').addEventListener('click', function(){
   if(this.classList.contains('open')) return;
+  againBtn.disabled = true;
   this.classList.add('open');
   this.innerHTML = "<div class=\"final-note-title\">Happy birthday</div><div class=\"final-note-body\"></div>";
-  revealFinalNote(this.querySelector('.final-note-body'), "I do not know if I say this perfectly, but I wanted you to have something made only for you.<br><br>Mujhe nii pata tumhe ye gift kaisa laga. Mai door hu tumse aur mujhe isse acha kuch sujha nii tumhe dene ko.<br><br>Bhut dil se banaya h tumhare liye aur ye og birthday song toh miss kar hi nii skta tha tumahre liye mai.<br>May you achieve all your goals, stay blessed. Happy 22 , naah Happy 16 to you always <br>");
+  revealFinalNote(this.querySelector('.final-note-body'), "I do not know if I say this perfectly, but I wanted you to have something made only for you.<br><br>Mujhe nii pata tumhe ye gift kaisa laga.<br><br>Bhut dil se banaya h tumhare liye aur ye og birthday song toh miss kar hi nii skta tha tumahre liye mai.<br>May you achieve all your goals, stay blessed. Happy 22 , naah Happy 16 to you always <br><br>~ From your Budhu");
   playTrack(birthdayMusic);
   const r = this.getBoundingClientRect();
   const sr = scene.getBoundingClientRect();
   spawnBurst(r.left + r.width / 2 - sr.left, r.top + r.height / 2 - sr.top);
 });
+
+const aapCards = document.querySelectorAll('.aap-card');
+const aapNext = document.getElementById('aapNext');
+
+const aapMusic1 = document.getElementById('aapMusic1');
+const aapMusic2 = document.getElementById('aapMusic2');
+const aapMusic3 = document.getElementById('aapMusic3');
+
+const openedCards = new Set();
+
+function stopAapMusic(){
+  [aapMusic1,aapMusic2,aapMusic3].forEach(music=>{
+    music.pause();
+    music.currentTime = 0;
+  });
+}
+
+aapCards.forEach(card=>{
+
+  card.addEventListener('click', ()=>{
+
+    const id = card.dataset.aap;
+
+    card.classList.add('revealed');
+
+    openedCards.add(id);
+
+    stopAapMusic();
+
+    if(id==="1"){
+      aapMusic1.play().catch(()=>{});
+    }
+
+    if(id==="2"){
+      aapMusic2.play().catch(()=>{});
+    }
+
+    if(id==="3"){
+      aapMusic3.play().catch(()=>{});
+    }
+
+    if(openedCards.size===3){
+      aapNext.disabled = false;
+      aapNext.style.opacity = "1";
+    }
+
+  });
+
+});
+
 
 document.addEventListener('visibilitychange', () => {
   if(document.hidden) cancelAnimationFrame(raf);
